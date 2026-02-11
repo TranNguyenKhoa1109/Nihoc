@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Từ Vựng Vui Vẻ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    
+    @keyframes moveButton {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(20px, -10px); }
+      50% { transform: translate(-15px, 15px); }
+      75% { transform: translate(10px, 5px); }
+      100% { transform: translate(0, 0); }
+    }
+    
+    @keyframes catChase {
+      0% { transform: translateX(-100px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes catHide {
+      0% { transform: translateX(0) translateY(0) scale(1); opacity:1 }
+      70% { transform: translateX(30px) translateY(10px) scale(0.9); opacity:0.9 }
+      100% { transform: translateX(60px) translateY(30px) scale(0); opacity:0 }
+    }
+    
+    @keyframes mouseRun {
+      0% { transform: translateX(0) scaleX(-1); }
+      100% { transform: translateX(300px) scaleX(-1); }
+    }
+
+    @keyframes mouseCircle {
+      0% { transform: translate(0,0) scale(1) }
+      12.5% { transform: translate(40px,-20px) scale(1) }
+      25% { transform: translate(80px,0) scale(1) }
+      37.5% { transform: translate(40px,20px) scale(1) }
+      50% { transform: translate(0,40px) scale(1) }
+      62.5% { transform: translate(-40px,20px) scale(1) }
+      75% { transform: translate(-80px,0) scale(1) }
+      87.5% { transform: translate(-40px,-20px) scale(1) }
+      100% { transform: translate(0,0) scale(1) }
+    }
+
+    @keyframes catCircle {
+      0% { transform: translate(0, 0) }
+      25% { transform: translate(60px, -30px) }
+      50% { transform: translate(60px, 30px) }
+      75% { transform: translate(0, 60px) }
+      100% { transform: translate(0, 0) }
+    }
+
+    @keyframes catCatchMouse {
+      0% { transform: translate(0, 0) scale(1) }
+      50% { transform: translate(40px, 20px) scale(1) }
+      100% { transform: translate(50px, 25px) scale(1.1) }
+    }
+    
+    @keyframes mouseCaught {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(0.8) rotate(20deg); }
+      100% { transform: scale(0) rotate(360deg); }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes rainbow {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 182, 193, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(255, 182, 193, 0.8); }
+    }
+    
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    .bounce-animation { animation: bounce 0.5s ease-in-out; }
+    .wiggle-animation { animation: wiggle 0.5s ease-in-out infinite; }
+    .moving-button { animation: moveButton 4s ease-in-out infinite; }
+    .cat-chase { animation: catChase 1s ease-out; }
+    .mouse-escape { animation: mouseRun 1s ease-out forwards; }
+    .mouse-caught { animation: mouseCaught 0.8s ease-out forwards; }
+    .mouse-circle { animation: mouseCircle 1.2s linear forwards; }
+    .cat-hide { animation: catHide 0.9s ease-in forwards; }
+    .mouse-wait { animation: mouseCircle 2.5s linear infinite; }
+    .cat-wait { animation: catCircle 2.5s ease-in-out infinite; }
+    .cat-catch { animation: catCatchMouse 0.8s ease-in forwards; }
+    .sparkle { animation: sparkle 1.5s ease-in-out infinite; }
+    .rainbow { animation: rainbow 3s linear infinite; }
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    
+    .topic-card {
+      transition: all 0.3s ease;
+    }
+    
+    .topic-card:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+    
+    .word-image {
+      transition: transform 0.3s ease;
+    }
+    
+    .word-image:hover {
+      transform: scale(1.05);
+    }
+    
+    .answer-btn {
+      transition: all 0.2s ease;
+    }
+    
+    .answer-btn:hover {
+      transform: scale(1.05);
+    }
+    
+    .recording {
+      animation: pulse-glow 1s ease-in-out infinite;
+    }
+    
+    #app {
+      transform: scale(0.95);
+      transform-origin: top center;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-gradient-to-br from-pink-200 via-purple-200 to-blue-200 overflow-auto">
+  <div id="app" class="h-full w-full">
+   <div id="loading-screen" class="fixed inset-0 bg-gradient-to-br from-pink-300 via-purple-300 to-blue-300 flex items-center justify-center z-50">
+    <div class="text-center">
+     <div class="text-6xl mb-4 float-animation">
+      🌈
+     </div>
+     <div class="text-2xl font-bold text-purple-700">
+      Đang tải...
+     </div>
+    </div>
+   </div>
+   <div id="home-page" class="hidden min-h-full p-4">
+    <header class="text-center py-6">
+     <h1 id="main-title" class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 rainbow mb-2">🎨 Học Tiếng Anh Nì Ơi ! 🎨</h1>
+     <p class="text-2xl text-purple-600 font-semibold">Chọn chủ đề đi mẹ Ni! 🌟</p>
+    </header>
+    <div id="topics-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto pb-6">
+    </div>
+    <div class="max-w-2xl mx-auto mb-8">
+     <a href="#mascot" class="block rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all transform hover:scale-105">
+      <img src="data:application/octet-stream;base64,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">
+     </a>
+    </div>
+    <div class="max-w-3xl mx-auto text-center py-8 px-4">
+     <p class="text-lg md:text-xl italic font-semibold text-gray-700 leading-relaxed">
+      💡 <span class="text-purple-700">"Học đi Nì để mai này làm bác sĩ,</span>
+      <br>
+      <span class="text-purple-700">khám xem lòng người giả tạo đến đâu"</span>
+      <br>
+      <span class="text-sm text-orange-600 font-bold mt-3 block">~ Cậu Khoa ~</span>
+     </p>
+    </div>
+    <div class="fixed bottom-4 right-4"><button onclick="showGamePage()" class="bg-gradient-to-r from-orange-400 to-red-400 text-white px-6 py-3 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-all wiggle-animation"> 🎮 Chơi Game </button>
+    </div>
+   </div>
+   <div id="learning-page" class="hidden min-h-full p-4">
+    <header class="flex items-center justify-between mb-4"><button onclick="goHome()" class="bg-white/80 text-purple-600 px-4 py-2 rounded-full font-bold shadow-md hover:bg-white transition-all flex items-center gap-2"> ← Quay lại </button>
+     <div class="flex items-center gap-2"><span id="progress-text" class="text-purple-700 font-bold">1/20</span>
+      <div class="w-32 h-3 bg-white/50 rounded-full overflow-hidden">
+       <div id="progress-bar" class="h-full bg-gradient-to-r from-green-400 to-blue-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+     </div>
+    </header>
+    <div class="max-w-2xl mx-auto">
+     <div class="bg-white/90 rounded-3xl shadow-2xl p-6 mb-4 pulse-glow">
+      <div class="relative"><img id="word-image" src="" alt="Hình ảnh từ vựng" loading="lazy" class="w-full h-64 md:h-80 object-contain rounded-2xl bg-gradient-to-br from-pink-100 to-purple-100 word-image" onerror="this.style.background='linear-gradient(135deg, #fce7f3 0%, #e9d5ff 100%)'; this.alt='Hình ảnh không có sẵn';">
+       <div class="absolute top-2 right-2"><button onclick="playWordSound()" class="bg-yellow-400 hover:bg-yellow-500 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-2xl bounce-animation"> 🔊 </button>
+       </div>
+      </div>
+      <div class="text-center mt-4">
+       <h2 id="word-text" class="text-4xl md:text-5xl font-extrabold text-purple-700 mb-2"></h2>
+       <p id="word-phonetic" class="text-xl text-gray-500 italic mb-4"></p>
+       <div class="relative h-20 flex items-center justify-center"><button id="meaning-button" onclick="showMeaning()" class="moving-button bg-gradient-to-r from-pink-400 to-purple-400 text-white px-8 py-3 rounded-full font-bold text-lg shadow-lg hover:shadow-xl"> ✨ Xem nghĩa ✨ </button>
+        <div id="meaning-text" class="hidden text-2xl font-bold text-green-600 bg-green-100 px-6 py-3 rounded-full">
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="bg-white/80 rounded-2xl shadow-lg p-4 mb-4">
+      <h3 class="text-center text-purple-600 font-bold mb-3">🎤 Ghi âm giọng bé</h3>
+      <div class="flex items-center justify-center gap-4"><button id="record-btn" onclick="toggleRecording()" class="bg-red-400 hover:bg-red-500 text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center text-3xl transition-all"> 🎙️ </button> <button id="play-recording-btn" onclick="playRecording()" class="bg-blue-400 hover:bg-blue-500 text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center text-3xl transition-all disabled:opacity-50" disabled> ▶️ </button>
+      </div>
+      <p id="recording-status" class="text-center text-gray-500 mt-2 text-sm"></p>
+     </div>
+     <div class="flex justify-between items-center"><button id="prev-btn" onclick="prevWord()" class="bg-white/80 text-purple-600 px-6 py-3 rounded-full font-bold shadow-md hover:bg-white transition-all disabled:opacity-50" disabled> ⬅️ Trước </button> <button id="next-btn" onclick="nextWord()" class="bg-gradient-to-r from-green-400 to-blue-400 text-white px-6 py-3 rounded-full font-bold shadow-md hover:shadow-lg transition-all"> Tiếp ➡️ </button>
+     </div>
+    </div>
+   </div>
+   <div id="game-page" class="hidden min-h-full p-4">
+    <header class="flex items-center justify-between mb-4"><button onclick="goHome()" class="bg-white/80 text-purple-600 px-4 py-2 rounded-full font-bold shadow-md hover:bg-white transition-all flex items-center gap-2"> ← Quay lại </button>
+     <div class="flex items-center gap-4">
+      <div class="bg-white/80 px-4 py-2 rounded-full"><span class="text-green-600 font-bold">✅ <span id="correct-count">0</span></span>
+      </div>
+      <div class="bg-white/80 px-4 py-2 rounded-full"><span class="text-red-600 font-bold">❌ <span id="wrong-count">0</span></span>
+      </div>
+     </div>
+    </header>
+    <div class="max-w-3xl mx-auto">
+     <h2 class="text-center text-3xl font-extrabold text-purple-700 mb-4">🐱 Mèo Đuổi Chuột 🐭</h2>
+     <div class="bg-gradient-to-b from-green-200 to-green-400 rounded-3xl p-6 shadow-2xl relative overflow-hidden min-h-[300px]">
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+       <!-- Mặt trời -->
+       <div class="absolute top-4 right-6 text-5xl animate-pulse">☀️</div>
+       <!-- Mây -->
+       <div class="absolute top-8 left-10 text-4xl opacity-80">☁️</div>
+       <div class="absolute top-12 right-20 text-4xl opacity-70">☁️</div>
+       <!-- Sparkle -->
+       <div class="absolute top-4 left-4 text-4xl sparkle" style="animation-delay: 0s;">⭐</div>
+       <div class="absolute top-8 right-8 text-3xl sparkle" style="animation-delay: 0.5s;">🌸</div>
+       <div class="absolute bottom-20 left-8 text-3xl sparkle" style="animation-delay: 1s;">🍀</div>
+      </div>
+      <div class="relative h-32 mb-4">
+       <div id="cat-container" class="absolute left-0 bottom-0 text-7xl">🐱</div>
+       <div id="mouse-container" class="absolute right-1/3 bottom-0 text-5xl">🐭</div>
+      </div>
+      <!-- Thông điệp giúp đỡ -->
+      <div class="text-center mb-3 text-sm font-bold text-purple-700">💝 Hãy trả lời đúng để cứu bạn chuột! 💝</div>
+      <div class="bg-white/90 rounded-2xl p-4 mb-4 text-center"><img id="game-image" src="" alt="Hình ảnh câu hỏi" loading="lazy" class="w-48 h-48 object-contain mx-auto rounded-xl bg-gradient-to-br from-pink-100 to-purple-100" onerror="this.style.background='linear-gradient(135deg, #fce7f3 0%, #e9d5ff 100%)'; this.alt='Hình ảnh không có sẵn';">
+       <p class="text-xl font-bold text-purple-700 mt-2">Đây là từ gì? 🤔</p>
+      </div>
+      <div id="answer-options" class="grid grid-cols-2 gap-4">
+      </div>
+     </div>
+     <div id="result-message" class="hidden text-center mt-4 p-4 rounded-2xl text-2xl font-bold">
+     </div>
+     <div class="text-center mt-4"><button id="next-question-btn" onclick="nextQuestion()" class="hidden bg-gradient-to-r from-purple-400 to-pink-400 text-white px-8 py-4 rounded-full font-bold text-xl shadow-lg hover:shadow-xl transition-all"> Câu tiếp theo 🚀 </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      app_title: 'Học Từ Vựng Vui Vẻ',
+      primary_color: '#ec4899',
+      secondary_color: '#8b5cf6',
+      text_color: '#6b21a8',
+      background_color: '#fce7f3',
+      accent_color: '#22c55e'
+    };
+
+    let config = { ...defaultConfig };
+
+    const vocabularyData = {
+      animals: {
+        name: '🐾 Động Vật',
+        emoji: '🦁',
+        color: 'from-orange-300 to-yellow-300',
+        words: [
+          { word: 'Cat', phonetic: '/kæt/', meaning: 'Con mèo', image: 'https://images.pexels.com/photos/4697568/pexels-photo-4697568.jpeg' },
+          { word: 'Dog', phonetic: '/dɔːɡ/', meaning: 'Con chó', image: 'https://images.pexels.com/photos/9313647/pexels-photo-9313647.jpeg' },
+          { word: 'Bird', phonetic: '/bɜːrd/', meaning: 'Con chim', image: 'https://images.pexels.com/photos/11149068/pexels-photo-11149068.jpeg' },
+          { word: 'Fish', phonetic: '/fɪʃ/', meaning: 'Con cá', image: 'https://images.pexels.com/photos/7987538/pexels-photo-7987538.jpeg' },
+          { word: 'Rabbit', phonetic: '/ˈræbɪt/', meaning: 'Con thỏ', image: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=400&h=300&fit=crop' },
+          { word: 'Lion', phonetic: '/ˈlaɪən/', meaning: 'Con sư tử', image: 'https://images.pexels.com/photos/16907665/pexels-photo-16907665.jpeg' },
+          { word: 'Elephant', phonetic: '/ˈelɪfənt/', meaning: 'Con voi', image: 'https://images.pexels.com/photos/86413/elephant-africa-okavango-delta-animal-86413.jpeg' },
+          { word: 'Tiger', phonetic: '/ˈtaɪɡər/', meaning: 'Con hổ', image: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=400&h=300&fit=crop' },
+          { word: 'Bear', phonetic: '/ber/', meaning: 'Con gấu', image: 'https://images.unsplash.com/photo-1589656966895-2f33e7653819?w=400&h=300&fit=crop' },
+          { word: 'Monkey', phonetic: '/ˈmʌŋki/', meaning: 'Con khỉ', image: 'https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?w=400&h=300&fit=crop' },
+          { word: 'Horse', phonetic: '/hɔːrs/', meaning: 'Con ngựa', image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=400&h=300&fit=crop' },
+          { word: 'Cow', phonetic: '/kaʊ/', meaning: 'Con bò', image: 'https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?w=400&h=300&fit=crop' },
+          { word: 'Pig', phonetic: '/pɪɡ/', meaning: 'Con lợn', image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=400&h=300&fit=crop' },
+          { word: 'Sheep', phonetic: '/ʃiːp/', meaning: 'Con cừu', image: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=400&h=300&fit=crop' },
+          { word: 'Duck', phonetic: '/dʌk/', meaning: 'Con vịt', image: 'https://images.unsplash.com/photo-1459682687441-7761439a709d?w=400&h=300&fit=crop' },
+          { word: 'Chicken', phonetic: '/ˈtʃɪkɪn/', meaning: 'Con gà', image: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400&h=300&fit=crop' },
+          { word: 'Frog', phonetic: '/frɔːɡ/', meaning: 'Con ếch', image: 'https://images.pexels.com/photos/70083/frog-macro-amphibian-green-70083.jpeg' },
+          { word: 'Snake', phonetic: '/sneɪk/', meaning: 'Con rắn', image: 'https://images.unsplash.com/photo-1531386151447-fd76ad50012f?w=400&h=300&fit=crop' },
+          { word: 'Turtle', phonetic: '/ˈtɜːrtl/', meaning: 'Con rùa', image: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=400&h=300&fit=crop' },
+          { word: 'Dolphin', phonetic: '/ˈdɑːlfɪn/', meaning: 'Cá heo', image: 'https://images.unsplash.com/photo-1607153333879-c174d265f1d2?w=400&h=300&fit=crop' }
+        ]
+      },
+      fruits: {
+        name: '🍎 Trái Cây',
+        emoji: '🍓',
+        color: 'from-red-300 to-pink-300',
+        words: [
+          { word: 'Apple', phonetic: '/ˈæpl/', meaning: 'Quả táo', image: 'https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=400&h=300&fit=crop' },
+          { word: 'Banana', phonetic: '/bəˈnænə/', meaning: 'Quả chuối', image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&h=300&fit=crop' },
+          { word: 'Orange', phonetic: '/ˈɔːrɪndʒ/', meaning: 'Quả cam', image: 'https://images.unsplash.com/photo-1547514701-42782101795e?w=400&h=300&fit=crop' },
+          { word: 'Grape', phonetic: '/ɡreɪp/', meaning: 'Quả nho', image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=400&h=300&fit=crop' },
+          { word: 'Strawberry', phonetic: '/ˈstrɔːberi/', meaning: 'Dâu tây', image: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=400&h=300&fit=crop' },
+          { word: 'Watermelon', phonetic: '/ˈwɔːtərmelən/', meaning: 'Dưa hấu', image: 'https://images.unsplash.com/photo-1563114773-84221bd62daa?w=400&h=300&fit=crop' },
+          { word: 'Pineapple', phonetic: '/ˈpaɪnæpl/', meaning: 'Dứa', image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=400&h=300&fit=crop' },
+          { word: 'Mango', phonetic: '/ˈmæŋɡoʊ/', meaning: 'Xoài', image: 'https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop' },
+          { word: 'Peach', phonetic: '/piːtʃ/', meaning: 'Đào', image: 'https://images.pexels.com/photos/6157041/pexels-photo-6157041.jpeg' },
+          { word: 'Pear', phonetic: '/per/', meaning: 'Lê', image: 'https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?w=400&h=300&fit=crop' },
+          { word: 'Cherry', phonetic: '/ˈtʃeri/', meaning: 'Anh đào', image: 'https://images.unsplash.com/photo-1528821128474-27f963b062bf?w=400&h=300&fit=crop' },
+          { word: 'Lemon', phonetic: '/ˈlemən/', meaning: 'Chanh vàng', image: 'https://images.pexels.com/photos/952360/pexels-photo-952360.jpeg' },
+          { word: 'Lime', phonetic: '/laɪm/', meaning: 'Chanh xanh', image: 'https://images.pexels.com/photos/17150513/pexels-photo-17150513.jpeg' },
+          { word: 'Coconut', phonetic: '/ˈkoʊkənʌt/', meaning: 'Dừa', image: 'https://images.pexels.com/photos/1424457/pexels-photo-1424457.jpeg' },
+          { word: 'Papaya', phonetic: '/pəˈpaɪə/', meaning: 'Đu đủ', image: 'https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=400&h=300&fit=crop' },
+          { word: 'Kiwi', phonetic: '/ˈkiːwi/', meaning: 'Kiwi', image: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?w=400&h=300&fit=crop' },
+          { word: 'Avocado', phonetic: '/ˌævəˈkɑːdoʊ/', meaning: 'Bơ', image: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&h=300&fit=crop' },
+          { word: 'Blueberry', phonetic: '/ˈbluːberi/', meaning: 'Việt quất', image: 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?w=400&h=300&fit=crop' },
+          { word: 'Raspberry', phonetic: '/ˈræzberi/', meaning: 'Mâm xôi', image: 'https://images.unsplash.com/photo-1577069861033-55d04cec4ef5?w=400&h=300&fit=crop' },
+          { word: 'Blackberry', phonetic: '/ˈblækberi/', meaning: 'Mâm xôi đen', image: 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?w=400&h=300&fit=crop' }
+        ]
+      },
+      colors: {
+        name: '🎨 Màu Sắc',
+        emoji: '🌈',
+        color: 'from-purple-300 to-blue-300',
+        words: [
+          { word: 'Red', phonetic: '/red/', meaning: 'Màu đỏ', image: 'https://nguoiduatin.mediacdn.vn/thumb_w/642/media/duong-thi-thu-nga/2018/04/09/mau-do.jpg' },
+          { word: 'Blue', phonetic: '/bluː/', meaning: 'Màu xanh dương', image: 'https://bizweb.dktcdn.net/100/467/070/files/y-nghia-cua-mau-xanh-duong-anthinhtienplastic-5.jpg?v=1726216816345' },
+          { word: 'Yellow', phonetic: '/ˈjeloʊ/', meaning: 'Màu vàng', image: 'https://nguoiduatin.mediacdn.vn/thumb_w/642/media/duong-thi-thu-nga/2018/04/09/mau-vang.jpg' },
+          { word: 'Green', phonetic: '/ɡriːn/', meaning: 'Màu xanh lá', image: 'https://file.hstatic.net/200000122453/file/xanh_la_cay_dam_2_bd844432ba5547aaa146997f3ade4a88.png' },
+          { word: 'Orange', phonetic: '/ˈɔːrɪndʒ/', meaning: 'Màu cam', image: 'https://cdn-media.sforum.vn/storage/app/media/ctvseo_MH/C%C3%A1ch%20pha%20m%C3%A0u%20cam/cach-pha-mau-cam-1.jpg' },
+          { word: 'Purple', phonetic: '/ˈpɜːrpl/', meaning: 'Màu tím', image: 'https://bizweb.dktcdn.net/100/467/070/files/y-nghia-cua-mau-tim-anthinhtienplastic-1.jpg?v=1724385982083' },
+          { word: 'Pink', phonetic: '/pɪŋk/', meaning: 'Màu hồng', image: 'https://hiepthanhvn.com.vn/wp-content/uploads/2021/10/alu-mau-hong-247x247.jpg' },
+          { word: 'Black', phonetic: '/blæk/', meaning: 'Màu đen', image: 'https://genk.mediacdn.vn/zoom/600_315/2016/11349324-1685331671706633-667022670-n-1457155607213-crop-1457155622873.jpg' },
+          { word: 'White', phonetic: '/waɪt/', meaning: 'Màu trắng', image: 'https://bizweb.dktcdn.net/100/467/070/files/y-nghia-cua-mau-trang-anthinhtienplastic-5.jpg?v=1725076112456' },
+          { word: 'Brown', phonetic: '/braʊn/', meaning: 'Màu nâu', image: 'https://artebags.vn/upload/mau-sac/1-14.jpg' },
+          { word: 'Gray', phonetic: '/ɡreɪ/', meaning: 'Màu xám', image: 'https://bizweb.dktcdn.net/100/467/070/files/y-nghia-cua-mau-xam-anthinhtienplastic-3.jpg?v=1724312094210' },
+          
+          
+        ]
+      },
+      bodyParts: {
+        name: '👋 Bộ Phận Cơ Thể',
+        emoji: '🧑',
+        color: 'from-blue-300 to-cyan-300',
+        words: [
+          { word: 'Head', phonetic: '/hed/', meaning: 'Đầu', image: 'https://images.pexels.com/photos/6333509/pexels-photo-6333509.jpeg' },
+          { word: 'Hair', phonetic: '/her/', meaning: 'Tóc', image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=300&fit=crop' },
+          { word: 'Face', phonetic: '/feɪs/', meaning: 'Mặt', image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=300&fit=crop' },
+          { word: 'Eye', phonetic: '/aɪ/', meaning: 'Mắt', image: 'https://images.pexels.com/photos/9930950/pexels-photo-9930950.jpeg' },
+          { word: 'Nose', phonetic: '/noʊz/', meaning: 'Mũi', image: 'https://media.istockphoto.com/id/598560154/vi/anh/c%C3%B4-g%C3%A1i-tr%E1%BA%BB-tho%E1%BA%A3i-m%C3%A1i.jpg?s=2048x2048&w=is&k=20&c=bXUp87q8fhtq0U4ptsqGLGZz_z0mmgjU-YMXwOxkPdM=' },
+          { word: 'Mouth', phonetic: '/maʊθ/', meaning: 'Miệng', image: 'https://images.pexels.com/photos/3762453/pexels-photo-3762453.jpeg' },
+          { word: 'Ear', phonetic: '/ɪr/', meaning: 'Tai', image: 'https://images.pexels.com/photos/8092983/pexels-photo-8092983.jpeg' },
+          { word: 'Tooth', phonetic: '/tuːθ/', meaning: 'Răng', image: 'https://images.pexels.com/photos/12148417/pexels-photo-12148417.jpeg' },
+          { word: 'Tongue', phonetic: '/tʌŋ/', meaning: 'Lưỡi', image: 'https://nhakhoaparis.vn/wp-content/uploads/2023/12/hinh-anh-luoi-khoe-manh.jpg' },
+          { word: 'Neck', phonetic: '/nek/', meaning: 'Cổ', image: 'https://login.medlatec.vn/ImagePath/imageslead/20200507/20200507_benh-buou-co-01.jpg' },
+          { word: 'Shoulder', phonetic: '/ˈʃoʊldər/', meaning: 'Vai', image: 'https://quangkhoi.org/uploads/image/images/dauvai-1.jpg' },
+          { word: 'Arm', phonetic: '/ɑːrm/', meaning: 'Cánh tay', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ7NrUkuNcxpKV5U-EegO9eljxD3I_NqU_tw&s' },
+          { word: 'Elbow', phonetic: '/ˈelboʊ/', meaning: 'Khuỷu tay', image: 'https://image.plo.vn/1200x630/Uploaded/2026/bpcpcwvo/2015_07_03/dau_khuyu_tay_LJDC.jpg' },
+          { word: 'Hand', phonetic: '/hænd/', meaning: 'Bàn tay', image: 'https://cdn.tiemchunglongchau.com.vn/ten_goi_cac_vi_tri_tren_ban_tay_ma_khong_phai_ai_cung_biet_1_6941d934c1.png' },
+          { word: 'Finger', phonetic: '/ˈfɪŋɡər/', meaning: 'Ngón tay', image: 'https://media-ds.nguoiduatin.vn/thumb_x1280x857/dbvn/2022/01/20/xem-tuong-ngon-tay.jpg' },
+          { word: 'Thumb', phonetic: '/θʌm/', meaning: 'Ngón cái', image: 'https://png.pngtree.com/png-vector/20201227/ourmid/pngtree-thumb-up-gesture-png-image_2657834.jpg' },
+          
+          { word: 'Back', phonetic: '/bæk/', meaning: 'Lưng', image: 'https://katatech.net/uploaded/tin-tuc/cac-bai-tap-xo-lung-tai-nha-1.webp' },
+          { word: 'Stomach', phonetic: '/ˈstʌmək/', meaning: 'Bụng', image: 'https://media.vov.vn/sites/default/files/styles/large/public/2021-04/ab_4.jpg' },
+          { word: 'Leg', phonetic: '/leɡ/', meaning: 'Chân', image: 'https://cdn.tienphong.vn/images/a7a4eb175a75567c9a7ae09768d70948b93df23485d4678c6d76d3dc6df8d4945369d5a540ff62fced0ea0c70806df7f714ef85a15986e12ec866c53661a093d/chan_rrqs_AKNH.jpg' }
+        ]
+      },
+      food: {
+        name: '🍕 Đồ Ăn',
+        emoji: '🍔',
+        color: 'from-yellow-300 to-orange-300',
+        words: [
+          { word: 'Rice', phonetic: '/raɪs/', meaning: 'Cơm', image: 'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=400&h=300&fit=crop' },
+          { word: 'Bread', phonetic: '/bred/', meaning: 'Bánh mì', image: 'https://media.vov.vn/sites/default/files/styles/large/public/2024-12/cach_an_banh_mi_1.jpg' },
+          { word: 'Noodle', phonetic: '/ˈnuːdl/', meaning: 'Mì', image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop' },
+          { word: 'Soup', phonetic: '/suːp/', meaning: 'Canh/Súp', image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop' },
+          { word: 'Egg', phonetic: '/eɡ/', meaning: 'Trứng', image: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&h=300&fit=crop' },
+          { word: 'Meat', phonetic: '/miːt/', meaning: 'Thịt', image: 'https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=400&h=300&fit=crop' },
+          { word: 'Chicken', phonetic: '/ˈtʃɪkɪn/', meaning: 'Thịt gà', image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&h=300&fit=crop' },
+          { word: 'Beef', phonetic: '/biːf/', meaning: 'Thịt bò', image: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&h=300&fit=crop' },
+          { word: 'Pork', phonetic: '/pɔːrk/', meaning: 'Thịt heo', image: 'https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=400&h=300&fit=crop' },
+          { word: 'Fish', phonetic: '/fɪʃ/', meaning: 'Cá', image: 'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=400&h=300&fit=crop' },
+          
+          
+          { word: 'Salad', phonetic: '/ˈsæləd/', meaning: 'Rau trộn', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop' },
+          { word: 'Cake', phonetic: '/keɪk/', meaning: 'Bánh ngọt', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop' },
+          { word: 'Ice cream', phonetic: '/aɪs kriːm/', meaning: 'Kem', image: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400&h=300&fit=crop' },
+          { word: 'Candy', phonetic: '/ˈkændi/', meaning: 'Kẹo', image: 'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=400&h=300&fit=crop' },
+          { word: 'Chocolate', phonetic: '/ˈtʃɔːklət/', meaning: 'Sô cô la', image: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=400&h=300&fit=crop' },
+          { word: 'Cookie', phonetic: '/ˈkʊki/', meaning: 'Bánh quy', image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&h=300&fit=crop' }
+        ]
+      },
+      vehicles: {
+        name: '🚗 Phương Tiện',
+        emoji: '✈️',
+        color: 'from-green-300 to-teal-300',
+        words: [
+          { word: 'Car', phonetic: '/kɑːr/', meaning: 'Xe ô tô', image: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=300&fit=crop' },
+          { word: 'Bus', phonetic: '/bʌs/', meaning: 'Xe buýt', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4DNw32NY8HzRNX64aQZ4p3xtv0mow5nY_pg&s' },
+          { word: 'Train', phonetic: '/treɪn/', meaning: 'Tàu hỏa', image: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=400&h=300&fit=crop' },
+          { word: 'Airplane', phonetic: '/ˈerpleɪn/', meaning: 'Máy bay', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPhNdjQuPNw2Ro6FVE5HVYfPKnVQx9B6-UKQ&s' },
+          { word: 'Bicycle', phonetic: '/ˈbaɪsɪkl/', meaning: 'Xe đạp', image: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400&h=300&fit=crop' },
+          { word: 'Motorcycle', phonetic: '/ˈmoʊtərsaɪkl/', meaning: 'Xe máy', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400&h=300&fit=crop' },
+          { word: 'Boat', phonetic: '/boʊt/', meaning: 'Thuyền', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlTWtr12RHZaWoGeyAz6qRlwD0oiFjkCiqGg&s' },
+          { word: 'Ship', phonetic: '/ʃɪp/', meaning: 'Tàu thủy', image: 'https://cdn.thuvienphapluat.vn/uploads/lawnews/2016/09/24/14503/Tauthuy.png?w=480&h=280' },
+          { word: 'Helicopter', phonetic: '/ˈhelɪkɑːptər/', meaning: 'Trực thăng', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCRLj95HB-8fIwtd8gyEmIJyGEfHls1nKigw&s' },
+          { word: 'Truck', phonetic: '/trʌk/', meaning: 'Xe tải', image: 'https://trieuvu.com/Image/Picture/tin-tuc/xe-tai.jpg' },
+          { word: 'Taxi', phonetic: '/ˈtæksi/', meaning: 'Xe taxi', image: 'https://cdn.tgdd.vn/Files/2023/04/18/1526357/4-180423-162136-800-resize.jpg' },
+          { word: 'Ambulance', phonetic: '/ˈæmbjələns/', meaning: 'Xe cấp cứu', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT13f4uXhA7mt2fIGD6-xB2oPXFgnjBvByOug&s' },
+          { word: 'Fire truck', phonetic: '/faɪər trʌk/', meaning: 'Xe cứu hỏa', image: 'https://otophuman.com.vn/wp-content/uploads/2023/07/xe-cuu-hoa.jpg' },
+          { word: 'Police car', phonetic: '/pəˈliːs kɑːr/', meaning: 'Xe cảnh sát', image: 'https://bocongan.gov.vn/media/bca-media/bo-cong-an/article/webp/image__1749644038__b618d6d1-1434-4b23-81f4-18a282a7e81e.webp' },
+          { word: 'Subway', phonetic: '/ˈsʌbweɪ/', meaning: 'Tàu điện ngầm', image: 'https://datnenhoaxuan.com/uploads/images/tau-dine-ngam-1508023381797.jpg' },
+          { word: 'Tram', phonetic: '/træm/', meaning: 'Xe điện', image: 'https://api.xedap.vn/products/YADEA/YADEA%20IGO/dm-20250108193531-001.jpg' },
+          
+          
+          { word: 'Tricycle', phonetic: '/ˈtraɪsɪkl/', meaning: 'Xe ba bánh', image: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400&h=300&fit=crop' },
+          
+        ]
+      }
+    };
+
+    let currentTopic = null;
+    let currentWordIndex = 0;
+    let currentTopicWords = [];
+    let isRecording = false;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedAudio = null;
+    let gameWords = [];
+    let currentGameIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let progressData = [];
+
+    const synth = window.speechSynthesis;
+    let audioContext = null;
+
+    function initAudioContext() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playSound(frequency, duration, type = 'sine') {
+      initAudioContext();
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.frequency.value = frequency;
+      oscillator.type = type;
+      
+      gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+      
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + duration);
+    }
+
+    function playCorrectSound() {
+      playSound(523.25, 0.1);
+      setTimeout(() => playSound(659.25, 0.1), 100);
+      setTimeout(() => playSound(783.99, 0.2), 200);
+    }
+
+    function playWrongSound() {
+      playSound(200, 0.3, 'sawtooth');
+      setTimeout(() => playSound(150, 0.3, 'sawtooth'), 150);
+    }
+
+    function playCatMeow() {
+      playSound(800, 0.1);
+      setTimeout(() => playSound(600, 0.15), 100);
+      setTimeout(() => playSound(400, 0.2), 200);
+    }
+
+    const dataHandler = {
+      onDataChanged(data) {
+        progressData = data;
+      }
+    };
+
+    async function initApp() {
+      try {
+        if (window.dataSdk) {
+          await window.dataSdk.init(dataHandler);
+        }
+
+        if (window.elementSdk) {
+          window.elementSdk.init({
+            defaultConfig,
+            onConfigChange: async (newConfig) => {
+              config = { ...defaultConfig, ...newConfig };
+              applyConfig();
+            },
+            mapToCapabilities: (cfg) => ({
+              recolorables: [
+                {
+                  get: () => cfg.primary_color || defaultConfig.primary_color,
+                  set: (value) => window.elementSdk.setConfig({ primary_color: value })
+                },
+                {
+                  get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                  set: (value) => window.elementSdk.setConfig({ secondary_color: value })
+                },
+                {
+                  get: () => cfg.text_color || defaultConfig.text_color,
+                  set: (value) => window.elementSdk.setConfig({ text_color: value })
+                },
+                {
+                  get: () => cfg.background_color || defaultConfig.background_color,
+                  set: (value) => window.elementSdk.setConfig({ background_color: value })
+                },
+                {
+                  get: () => cfg.accent_color || defaultConfig.accent_color,
+                  set: (value) => window.elementSdk.setConfig({ accent_color: value })
+                }
+              ],
+              borderables: [],
+              fontEditable: undefined,
+              fontSizeable: undefined
+            }),
+            mapToEditPanelValues: (cfg) => new Map([
+              ['app_title', cfg.app_title || defaultConfig.app_title]
+            ])
+          });
+        }
+
+        renderTopics();
+
+        setTimeout(() => {
+          document.getElementById('loading-screen').classList.add('hidden');
+          document.getElementById('home-page').classList.remove('hidden');
+        }, 1500);
+      } catch (error) {
+        console.error('Init error:', error);
+        document.getElementById('loading-screen').classList.add('hidden');
+        document.getElementById('home-page').classList.remove('hidden');
+        renderTopics();
+      }
+    }
+
+    function applyConfig() {
+      document.getElementById('main-title').textContent = `🎨 ${config.app_title || defaultConfig.app_title} 🎨`;
+    }
+
+    function renderTopics() {
+      const grid = document.getElementById('topics-grid');
+      grid.innerHTML = '';
+
+      Object.entries(vocabularyData).forEach(([key, topic]) => {
+        const card = document.createElement('div');
+        card.className = `topic-card bg-gradient-to-br ${topic.color} rounded-2xl p-6 shadow-xl cursor-pointer`;
+        card.onclick = () => startLearning(key);
+        card.innerHTML = `
+          <div class="text-5xl mb-3 float-animation">${topic.emoji}</div>
+          <h3 class="text-xl font-bold text-white drop-shadow-md">${topic.name}</h3>
+          <p class="text-sm text-white/80 mt-1">${topic.words.length} từ vựng</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function startLearning(topicKey) {
+      currentTopic = topicKey;
+      currentTopicWords = [...vocabularyData[topicKey].words];
+      currentWordIndex = 0;
+
+      document.getElementById('home-page').classList.add('hidden');
+      document.getElementById('learning-page').classList.remove('hidden');
+
+      renderCurrentWord();
+    }
+
+    function renderCurrentWord() {
+      const word = currentTopicWords[currentWordIndex];
+      
+      document.getElementById('word-image').src = word.image;
+      document.getElementById('word-image').alt = word.word;
+      document.getElementById('word-text').textContent = word.word;
+      document.getElementById('word-phonetic').textContent = word.phonetic;
+
+      document.getElementById('meaning-button').classList.remove('hidden');
+      document.getElementById('meaning-text').classList.add('hidden');
+      document.getElementById('meaning-text').textContent = '';
+
+      const progress = ((currentWordIndex + 1) / currentTopicWords.length) * 100;
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      document.getElementById('progress-text').textContent = `${currentWordIndex + 1}/${currentTopicWords.length}`;
+
+      document.getElementById('prev-btn').disabled = currentWordIndex === 0;
+
+      document.getElementById('play-recording-btn').disabled = true;
+      document.getElementById('recording-status').textContent = '';
+      recordedAudio = null;
+    }
+
+    function playWordSound() {
+      const word = currentTopicWords[currentWordIndex];
+      const utterance = new SpeechSynthesisUtterance(word.word);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.8;
+      synth.speak(utterance);
+    }
+
+    function showMeaning() {
+      const word = currentTopicWords[currentWordIndex];
+      document.getElementById('meaning-button').classList.add('hidden');
+      document.getElementById('meaning-text').classList.remove('hidden');
+      document.getElementById('meaning-text').textContent = `✨ ${word.meaning} ✨`;
+    }
+
+    async function toggleRecording() {
+      const btn = document.getElementById('record-btn');
+      const status = document.getElementById('recording-status');
+
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = (e) => {
+            audioChunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+            recordedAudio = URL.createObjectURL(audioBlob);
+            document.getElementById('play-recording-btn').disabled = false;
+            status.textContent = '✅ Đã ghi âm xong!';
+            stream.getTracks().forEach(track => track.stop());
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          btn.classList.add('recording');
+          btn.textContent = '⏹️';
+          status.textContent = '🔴 Đang ghi âm...';
+        } catch (err) {
+          status.textContent = '❌ Không thể truy cập micro';
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        btn.classList.remove('recording');
+        btn.textContent = '🎙️';
+      }
+    }
+
+    function playRecording() {
+      if (recordedAudio) {
+        const audio = new Audio(recordedAudio);
+        audio.play();
+      }
+    }
+
+    function prevWord() {
+      if (currentWordIndex > 0) {
+        currentWordIndex--;
+        renderCurrentWord();
+      }
+    }
+
+    function nextWord() {
+      if (currentWordIndex < currentTopicWords.length - 1) {
+        currentWordIndex++;
+        renderCurrentWord();
+      } else {
+        goHome();
+      }
+    }
+
+    function goHome() {
+      document.getElementById('home-page').classList.remove('hidden');
+      document.getElementById('learning-page').classList.add('hidden');
+      document.getElementById('game-page').classList.add('hidden');
+    }
+
+    function showGamePage() {
+      gameWords = [];
+      Object.values(vocabularyData).forEach(topic => {
+        gameWords.push(...topic.words);
+      });
+      
+      gameWords = gameWords.sort(() => Math.random() - 0.5).slice(0, 15);
+      currentGameIndex = 0;
+      correctCount = 0;
+      wrongCount = 0;
+
+      document.getElementById('home-page').classList.add('hidden');
+      document.getElementById('game-page').classList.remove('hidden');
+
+      renderGameQuestion();
+    }
+
+    function renderGameQuestion() {
+      if (currentGameIndex >= gameWords.length) {
+        showGameResults();
+        return;
+      }
+
+      const currentWord = gameWords[currentGameIndex];
+      
+      // random positioning for cat and mouse around the scenery
+      const catPositions = ['left-0', 'left-1/4', 'left-1/3'];
+      const mousePositions = ['right-0', 'right-1/4', 'right-1/3'];
+      const randomCatPos = catPositions[Math.floor(Math.random() * catPositions.length)];
+      const randomMousePos = mousePositions[Math.floor(Math.random() * mousePositions.length)];
+      
+      document.getElementById('cat-container').className = `absolute ${randomCatPos} bottom-0 text-7xl`;
+      document.getElementById('mouse-container').className = `absolute ${randomMousePos} bottom-0 text-5xl`;
+      document.getElementById('mouse-container').style.transform = 'scaleX(-1)';
+
+      const gameImage = document.getElementById('game-image');
+      gameImage.src = currentWord.image;
+
+      let wrongWord;
+      do {
+        wrongWord = gameWords[Math.floor(Math.random() * gameWords.length)];
+      } while (wrongWord.word === currentWord.word);
+
+      const answers = [currentWord, wrongWord].sort(() => Math.random() - 0.5);
+
+      const optionsContainer = document.getElementById('answer-options');
+      optionsContainer.innerHTML = answers.map((answer, index) => `
+        <button onclick="checkAnswer('${answer.word}', '${currentWord.word}')" 
+                class="answer-btn bg-white/90 hover:bg-white text-purple-700 font-bold text-xl py-4 px-6 rounded-xl shadow-lg transition-all">
+          ${answer.word}
+        </button>
+      `).join('');
+
+      document.getElementById('result-message').classList.add('hidden');
+      document.getElementById('next-question-btn').classList.add('hidden');
+
+      document.getElementById('correct-count').textContent = correctCount;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      // start waiting animations: cat paces and mouse runs in a small circle
+      const catContainer = document.getElementById('cat-container');
+      const mouseContainer = document.getElementById('mouse-container');
+      catContainer.classList.remove('cat-hide', 'cat-chase');
+      mouseContainer.classList.remove('mouse-escape', 'mouse-caught', 'mouse-circle');
+      void catContainer.offsetWidth; void mouseContainer.offsetWidth;
+      catContainer.classList.add('cat-wait');
+      mouseContainer.classList.add('mouse-wait');
+
+      const utterText = `Đây là gì? ${currentWord.meaning}`;
+      const utterance = new SpeechSynthesisUtterance(utterText);
+      utterance.lang = 'vi-VN';
+      utterance.rate = 0.9;
+      synth.speak(utterance);
+    }
+
+    async function checkAnswer(selected, correct) {
+      const isCorrect = selected === correct;
+      const resultMessage = document.getElementById('result-message');
+      const catContainer = document.getElementById('cat-container');
+      const mouseContainer = document.getElementById('mouse-container');
+
+      document.querySelectorAll('.answer-btn').forEach(btn => btn.disabled = true);
+
+      // stop waiting animations immediately
+      mouseContainer.classList.remove('mouse-wait');
+      catContainer.classList.remove('cat-wait');
+
+      if (isCorrect) {
+        correctCount++;
+        playCorrectSound();
+
+        // mouse runs in a circle while cat hides into its den
+        mouseContainer.classList.remove('mouse-escape', 'mouse-caught');
+        catContainer.classList.remove('cat-chase');
+        // trigger reflow so animation can re-run reliably
+        void mouseContainer.offsetWidth;
+        void catContainer.offsetWidth;
+        mouseContainer.classList.add('mouse-circle');
+        catContainer.classList.add('cat-hide');
+
+        resultMessage.className = 'text-center mt-4 p-4 rounded-2xl text-2xl font-bold bg-green-200 text-green-700';
+        resultMessage.innerHTML = '🎉 Đúng rồi! Chuột chạy vòng và đã trốn được! 🐭💨';
+
+        if (window.dataSdk && progressData.length < 999) {
+          await window.dataSdk.create({
+            topic: 'game',
+            word: correct,
+            correct: 'true',
+            timestamp: new Date().toISOString()
+          });
+        }
+      } else {
+        wrongCount++;
+        playWrongSound();
+        playCatMeow();
+
+        // cat moves to catch the mouse (ví kịp chuột)
+        catContainer.classList.remove('cat-hide', 'cat-wait');
+        mouseContainer.classList.remove('mouse-circle', 'mouse-wait');
+        void catContainer.offsetWidth;
+        void mouseContainer.offsetWidth;
+        catContainer.classList.add('cat-catch');
+        setTimeout(() => {
+          mouseContainer.classList.add('mouse-caught');
+        }, 600);
+
+        resultMessage.className = 'text-center mt-4 p-4 rounded-2xl text-2xl font-bold bg-red-200 text-red-700';
+        resultMessage.innerHTML = `😿 Sai rồi! Mèo đã ví kịp và bắt được chuột! Đáp án đúng là: <strong>${correct}</strong>`;
+
+        if (window.dataSdk && progressData.length < 999) {
+          await window.dataSdk.create({
+            topic: 'game',
+            word: correct,
+            correct: 'false',
+            timestamp: new Date().toISOString()
+          });
+        }
+      }
+
+      resultMessage.classList.remove('hidden');
+      document.getElementById('next-question-btn').classList.remove('hidden');
+
+      document.getElementById('correct-count').textContent = correctCount;
+      document.getElementById('wrong-count').textContent = wrongCount;
+
+      // cleanup animation classes after they finish so next question runs cleanly
+      const cleanup = () => {
+        mouseContainer.classList.remove('mouse-circle', 'mouse-escape', 'mouse-caught', 'mouse-wait');
+        catContainer.classList.remove('cat-hide', 'cat-chase', 'cat-wait');
+        mouseContainer.removeEventListener('animationend', cleanup);
+        catContainer.removeEventListener('animationend', cleanup);
+      };
+
+      mouseContainer.addEventListener('animationend', cleanup);
+      catContainer.addEventListener('animationend', cleanup);
+    }
+
+    function nextQuestion() {
+      currentGameIndex++;
+      renderGameQuestion();
+    }
+
+    function showGameResults() {
+      const resultMessage = document.getElementById('result-message');
+      const percentage = Math.round((correctCount / gameWords.length) * 100);
+      
+      let emoji, message;
+      if (percentage >= 90) {
+        emoji = '🏆🌟⭐';
+        message = 'Xuất sắc! Bé giỏi quá!';
+      } else if (percentage >= 70) {
+        emoji = '🎉👏';
+        message = 'Tốt lắm! Bé rất giỏi!';
+      } else if (percentage >= 50) {
+        emoji = '😊👍';
+        message = 'Khá lắm! Cố gắng thêm nhé!';
+      } else {
+        emoji = '💪🌈';
+        message = 'Cố gắng lên bé nhé!';
+      }
+
+      resultMessage.className = 'text-center mt-4 p-6 rounded-2xl text-xl font-bold bg-gradient-to-r from-purple-200 to-pink-200 text-purple-700';
+      resultMessage.innerHTML = `
+        <div class="text-4xl mb-3">${emoji}</div>
+        <div class="text-3xl mb-2">${message}</div>
+        <div class="text-lg">
+          Đúng: <span class="text-green-600">${correctCount}</span> / 
+          Sai: <span class="text-red-600">${wrongCount}</span>
+        </div>
+        <button onclick="showGamePage()" class="mt-4 bg-gradient-to-r from-purple-400 to-pink-400 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition-all">
+          🔄 Chơi lại
+        </button>
+      `;
+      resultMessage.classList.remove('hidden');
+      document.getElementById('next-question-btn').classList.add('hidden');
+      document.getElementById('answer-options').innerHTML = '';
+    }
+
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cc5488f33b8e2fc',t:'MTc3MDgyNzk3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
